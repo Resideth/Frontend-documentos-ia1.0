@@ -67,13 +67,6 @@
                     {% csrf_token %}
                     <input type="email" name="email" class="form-control" placeholder="Correo Electrónico" required>
                     <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
-
-                    <select name="rol" class="form-control" required>
-                        <option value="" disabled selected>Seleccione un rol</option>
-                        <option value="admin">Admin</option>
-                        <option value="aprendiz">Aprendiz</option>
-                    </select>
-
                     <button type="submit" class="btn btn-main">Iniciar Sesión</button>
                     <button type="button" class="btn btn-alt" onclick="showRegister()">Registrarse</button>
                 </form>
@@ -84,27 +77,10 @@
                 <h3>Crear Cuenta</h3>
                 <form method="post" action="{% url 'register' %}">
                     {% csrf_token %}
-                    <input type="text" name="nombre" class="form-control" placeholder="Nombre Completo" required>
+                    <input type="text" name="username" class="form-control" placeholder="Nombre de usuario" required>
                     <input type="email" name="email" class="form-control" placeholder="Correo Electrónico" required>
                     <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
                     <input type="password" name="password2" class="form-control" placeholder="Confirmar Contraseña" required>
-
-                    <select name="rol" id="rolSelect" class="form-control" onchange="toggleRoleForm()" required>
-                        <option value="" disabled selected>Seleccione un rol</option>
-                        <option value="admin">Admin</option>
-                        <option value="aprendiz">Aprendiz</option>
-                    </select>
-
-                    <div id="adminFields" style="display:none; margin-top:15px;">
-                        <input type="text" name="codigo_admin" class="form-control" placeholder="Código de Administrador">
-                        <input type="text" name="area_gestion" class="form-control" placeholder="Área de Gestión">
-                    </div>
-
-                    <div id="aprendizFields" style="display:none; margin-top:15px;">
-                        <input type="text" name="documento" class="form-control" placeholder="Número de Documento">
-                        <input type="text" name="programa" class="form-control" placeholder="Programa de Formación">
-                    </div>
-
                     <button type="submit" class="btn btn-main">Registrarse</button>
                     <button type="button" class="btn btn-alt" onclick="showLogin()">Volver</button>
                 </form>
@@ -120,11 +96,6 @@
         function showLogin() {
             document.getElementById("registerForm").style.display = "none";
             document.getElementById("loginForm").style.display = "block";
-        }
-        function toggleRoleForm() {
-            const rol = document.getElementById("rolSelect").value;
-            document.getElementById("adminFields").style.display = (rol === "admin") ? "block" : "none";
-            document.getElementById("aprendizFields").style.display = (rol === "aprendiz") ? "block" : "none";
         }
     </script>
 
